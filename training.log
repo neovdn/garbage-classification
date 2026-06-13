@@ -1,0 +1,90 @@
+[2026-06-10 12:37:48] INFO - 
+TensorFlow version : 2.21.0
+[2026-06-10 12:37:48] WARNING - TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+[2026-06-10 12:37:48] INFO - GPU tersedia       : []
+[2026-06-10 12:37:48] INFO - ============================================================
+[2026-06-10 12:37:48] INFO - MEMUAT DATASET
+[2026-06-10 12:37:48] INFO - ============================================================
+[2026-06-10 12:37:48] INFO - Dataset path : D:\TELKOM UNIVERSITY\PENGOLAHAN CITRA DIGITAL\Project-TA\Garbage classification
+[2026-06-10 12:37:48] INFO - Kelas        : ['cardboard', 'glass', 'metal', 'paper', 'plastic', 'trash']
+[2026-06-10 12:38:09] INFO - 
+Total gambar dimuat : 2527
+[2026-06-10 12:38:09] INFO - Shape X             : (2527, 224, 224, 3)
+[2026-06-10 12:38:09] INFO - Shape y             : (2527,)
+[2026-06-10 12:38:09] INFO - Distribusi kelas    : {'cardboard': np.int64(403), 'glass': np.int64(501), 'metal': np.int64(410), 'paper': np.int64(594), 'plastic': np.int64(482), 'trash': np.int64(137)}
+[2026-06-10 12:38:09] INFO - 
+============================================================
+[2026-06-10 12:38:09] INFO - MEMBAGI DATASET
+[2026-06-10 12:38:09] INFO - ============================================================
+[2026-06-10 12:38:20] INFO -   Train set      : 1768 gambar (70.0%)
+[2026-06-10 12:38:20] INFO -   Validation set : 379 gambar (15.0%)
+[2026-06-10 12:38:20] INFO -   Test set       : 380 gambar (15.0%)
+[2026-06-10 12:38:20] INFO - 
+============================================================
+[2026-06-10 12:38:20] INFO - MEMBANGUN MODEL
+[2026-06-10 12:38:20] INFO - ============================================================
+[2026-06-10 12:38:24] INFO -   Base model   : MobileNetV2 (ImageNet)
+[2026-06-10 12:38:24] INFO -   Total layer  : 154
+[2026-06-10 12:38:24] INFO -   Trainable    : False (semua layer di-freeze)
+[2026-06-10 12:38:24] INFO - 
+  Model berhasil dibangun.
+[2026-06-10 12:38:24] INFO -   Total params         : 2,621,126
+[2026-06-10 12:38:24] INFO -   Trainable params     : 362,374
+[2026-06-10 12:38:24] INFO - 
+============================================================
+[2026-06-10 12:38:24] INFO - MENYIAPKAN CALLBACKS
+[2026-06-10 12:38:24] INFO - ============================================================
+[2026-06-10 12:38:24] INFO - 
+============================================================
+[2026-06-10 12:38:24] INFO - PHASE 1: FEATURE EXTRACTION (Base model frozen)
+[2026-06-10 12:38:24] INFO - ============================================================
+[2026-06-10 12:38:24] INFO -   Epochs max  : 50
+[2026-06-10 12:38:24] INFO -   Batch size  : 32
+[2026-06-10 12:38:24] INFO -   LR          : 0.0001
+[2026-06-10 13:31:04] INFO - 
+============================================================
+[2026-06-10 13:31:04] INFO - PHASE 2: FINE-TUNING (Unfreeze layer atas)
+[2026-06-10 13:31:04] INFO - ============================================================
+[2026-06-10 13:31:04] INFO - 
+============================================================
+[2026-06-10 13:31:04] INFO - MENERAPKAN FINE-TUNING
+[2026-06-10 13:31:04] INFO - ============================================================
+[2026-06-10 13:31:04] INFO -   Total layer base model : 154
+[2026-06-10 13:31:04] INFO -   Layer yang di-unfreeze : 54 (dari layer 100)
+[2026-06-10 13:31:04] INFO -   LR fine-tuning         : 1e-05
+[2026-06-10 13:31:04] INFO - 
+============================================================
+[2026-06-10 13:31:04] INFO - MENYIAPKAN CALLBACKS
+[2026-06-10 13:31:04] INFO - ============================================================
+[2026-06-10 13:51:38] INFO - 
+  Memuat model terbaik dari: D:\TELKOM UNIVERSITY\PENGOLAHAN CITRA DIGITAL\Project-TA\trained_model\garbage_classifier.keras
+[2026-06-10 13:51:41] INFO - 
+============================================================
+[2026-06-10 13:51:41] INFO - EVALUASI MODEL
+[2026-06-10 13:51:41] INFO - ============================================================
+[2026-06-10 13:52:01] INFO - 
+  Accuracy  : 0.7974 (79.74%)
+[2026-06-10 13:52:01] INFO -   Precision : 0.8032
+[2026-06-10 13:52:01] INFO -   Recall    : 0.7974
+[2026-06-10 13:52:01] INFO -   F1-Score  : 0.7928
+[2026-06-10 13:52:01] INFO - 
+  Classification Report:
+              precision    recall  f1-score   support
+
+   cardboard       0.89      0.79      0.83        61
+       glass       0.76      0.87      0.81        75
+       metal       0.89      0.65      0.75        62
+       paper       0.79      0.91      0.85        89
+     plastic       0.75      0.83      0.79        72
+       trash       0.69      0.43      0.53        21
+
+    accuracy                           0.80       380
+   macro avg       0.80      0.75      0.76       380
+weighted avg       0.80      0.80      0.79       380
+
+[2026-06-10 13:52:01] INFO - 
+============================================================
+[2026-06-10 13:52:01] INFO - MENYIMPAN HASIL EVALUASI
+[2026-06-10 13:52:01] INFO - ============================================================
+[2026-06-10 13:52:03] INFO - 
+  File hasil tersimpan di: D:\TELKOM UNIVERSITY\PENGOLAHAN CITRA DIGITAL\Project-TA\results

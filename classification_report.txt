@@ -1,0 +1,33 @@
+
+================================================================================
+LAPORAN EVALUASI MODEL - GARBAGE CLASSIFICATION
+================================================================================
+Tanggal Training  : 2026-06-10 13:52:03
+Model             : MobileNetV2 Transfer Learning
+Dataset           : Garbage Classification (6 kelas)
+Kelas             : cardboard, glass, metal, paper, plastic, trash
+================================================================================
+
+METRIK KESELURUHAN:
+-------------------
+  Accuracy  : 0.7974 (79.74%)
+  Precision : 0.8032
+  Recall    : 0.7974
+  F1-Score  : 0.7928
+
+CLASSIFICATION REPORT PER KELAS:
+---------------------------------
+              precision    recall  f1-score   support
+
+   cardboard       0.89      0.79      0.83        61
+       glass       0.76      0.87      0.81        75
+       metal       0.89      0.65      0.75        62
+       paper       0.79      0.91      0.85        89
+     plastic       0.75      0.83      0.79        72
+       trash       0.69      0.43      0.53        21
+
+    accuracy                           0.80       380
+   macro avg       0.80      0.75      0.76       380
+weighted avg       0.80      0.80      0.79       380
+
+================================================================================
